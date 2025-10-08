@@ -1,6 +1,7 @@
 <script setup>
 import EcolabInfo from '@/Component/EcolabInfo.vue';
 import NavComponent from '@/Component/NavComponent.vue'
+import footerComponent from '@/Component/footerComponent.vue';
 </script>
 
 <template>
@@ -11,7 +12,7 @@ import NavComponent from '@/Component/NavComponent.vue'
       <div class="hero-content">
         <div class="text-content">
           <h1 class="title">
-            <span class="white">REVITALIZA</span>
+            <span class="white">O QUE É</span>
             <div class="eco-lab-line">
               <span class="green">ECO</span><span class="white">LAB</span>
               <i class="fas fa-leaf leaf-icon"></i>
@@ -24,6 +25,7 @@ import NavComponent from '@/Component/NavComponent.vue'
     </div>
 
     <EcolabInfo />
+    <footerComponent />
   </div>
 </template>
 

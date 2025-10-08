@@ -1,6 +1,7 @@
 <script setup>
 import NavComponent from '@/Component/NavComponent.vue';
 import footerComponent from '@/Component/footerComponent.vue';
+import RevitalizandoInfo from '@/Component/RevitalizandoInfo.vue';
 </script>
 
 <template>
@@ -22,6 +23,8 @@ import footerComponent from '@/Component/footerComponent.vue';
         </div>
       </div>
     </div>
+
+    <revitalizandoInfo />
 
     <footerComponent />
   </div>

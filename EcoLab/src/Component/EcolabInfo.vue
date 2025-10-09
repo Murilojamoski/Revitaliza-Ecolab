@@ -21,7 +21,7 @@
             </p>
           </div>
           <div class="image-professor-placeholder">
-            <img src="https://picsum.photos/562/600" alt="Imagem da Professora" class="placeholder-img" />
+            <img src="../Images/ecolab.jpg" alt="Imagem da Professora" class="placeholder-img" />
           </div>
         </div>
       </section>
@@ -40,11 +40,11 @@
             </p>
           </div>
           <div class="history-image-placeholder">
-            <img src="https://picsum.photos/597/426" alt="História 1" class="placeholder-img" />
+            <img src="../Images/ecolab2.jpg" alt="História 1" class="placeholder-img" />
           </div>
 
           <div class="history-image-placeholder">
-            <img src="https://picsum.photos/597/426" alt="História 2" class="placeholder-img" />
+            <img src="../Images/ecolab3.jpg" alt="História 2" class="placeholder-img" />
           </div>
           <div class="history-text-item">
             <p>
@@ -130,6 +130,20 @@
 <script setup>
 import { ref, computed } from 'vue';
 import GardenDetailModal from './GardenDetailModal.vue';
+import Geraltropical from '../Images/Geraltropical.jpg'
+import GeralChuva from '../images/jardimChuva.jpg'
+import GeralAbelha from "../images/geralabelha.jpg"
+import Plantinha1Abelha from '../Images/Plantinha1Abelha.jpg'
+import Plantinha2Abelha from '../Images/Plantinha2Abelha.jpg'
+import Plantinha3Abelha from '../Images/Platinha1Abelha.jpg'
+import Plantinha1Tropical from '../Images/Plantinha1Tropical.jpg'
+import Plantinha2Tropical from '../Images/Plantinha2Tropical.jpg'
+import Plantinha3Tropical from '../Images/Plantinha3Tropical.jpg'
+import Plantinha4Tropical from '../Images/Plantinha4Tropical.jpg'
+import Plantinha5Tropical from '../Images/Plantinha6Tropical.jpg'
+import Plantinha1Chuva from '../Images/Platinha1Chuva.jpg'
+import Plantinha2Chuva from '../Images/Plantinha2Chuva.jpg'
+
 
 const gardenData = {
     tropical: {
@@ -137,13 +151,13 @@ const gardenData = {
         title: 'Jardim Tropical',
         color: '#FF6B35', 
         description: 'Recria a atmosfera exuberante da Mata Atlântica, bioma nativo da região.',
-        mainImage: 'https://picsum.photos/id/1395/800/400', 
+        mainImage: Geraltropical, 
         species: [
-            { name: 'Palmeira Juçara', photo: 'https://picsum.photos/id/15/150/150', description: 'Essencial para a fauna local.' },
-            { name: 'Orquídea Cattleya', photo: 'https://picsum.photos/id/16/150/150', description: 'Flores de beleza singular.' },
-            { name: 'Guabiroba', photo: 'https://picsum.photos/id/17/150/150', description: 'Fruta nativa e comestível.' },
-            { name: 'Bromélia', photo: 'https://picsum.photos/id/18/150/150', description: 'Abrigo para pequenos animais.' },
-            { name: 'Samambaia-Açu', photo: 'https://picsum.photos/id/19/150/150', description: 'Espécie em risco de extinção.' },
+            { name: 'Cordyline fruticosa', photo: Plantinha1Tropical, description: 'É uma planta resistente que pode crescer em várias condições de solo e clima, tornando-a uma escolha versátil para jardins' },
+            { name: 'Croton', photo: Plantinha2Tropical, description: 'Solo fértil e bem drenado é ideal para o crescimento saudável do Croton' },
+            { name: 'Papiro', photo: Plantinha3Tropical, description: 'Prefere áreas úmidas e pode ser cultivada em lagos, lagoas ou áreas de jardim com solo constantemente úmido.' },
+            { name: 'Furcréia', photo: Plantinha4Tropical, description: 'A Furcraea pode ajudar a prevenir a erosão do solo e fornecer abrigo para pequenos animais e insetos benéficos' },
+            { name: 'orquídea', photo: Plantinha5Tropical, description: 'Ter orquídeas no jardim pode ajudar a aumentar a biodiversidade, atraindo polinizadores como abelhas e borboletas' },
         ]
     },
     polifero: {
@@ -151,13 +165,13 @@ const gardenData = {
         title: 'Jardim Polinífero',
         color: '#ED217C',
         description: 'Um refúgio vital para as abelhas sem ferrão e outros polinizadores essenciais.',
-        mainImage: 'https://picsum.photos/id/140/800/400',
+        mainImage: GeralAbelha,
         species: [
-            { name: 'Manacá da Serra', photo: 'https://picsum.photos/id/20/150/150', description: 'Atrai diversas espécies de abelhas.' },
-            { name: 'Alecrim do Campo', photo: 'https://picsum.photos/id/21/150/150', description: 'Fonte rica de néctar e pólen.' },
-            { name: 'Pata de Vaca', photo: 'https://picsum.photos/id/22/150/150', description: 'Floração intensa e duradoura.' },
-            { name: 'Cosmos', photo: 'https://picsum.photos/id/23/150/150', description: 'Cores vibrantes que guiam insetos.' },
-            { name: 'Lavanda', photo: 'https://picsum.photos/id/24/150/150', description: 'Aroma que orienta polinizadores.' },
+            { name: 'Armillaria mellea,', photo: Plantinha1Abelha, description: 'Cresce em madeira morta ou em decomposição' },
+            { name: 'Syngonium', photo: Plantinha2Abelha, description: 'Algumas variedades de Syngonium são conhecidas por suas propriedades de purificação do ar, ajudando a remover toxinas do ambiente' },
+            { name: 'Ctenanthe oppenheimiana', photo: Plantinha3Abelha, description: ' Esta planta é ideal para áreas sombreadas do jardim, pois prefere luz indireta e pode tolerar condições de pouca luz.' },
+
+
         ]
     },
     chuva: {
@@ -165,13 +179,12 @@ const gardenData = {
         title: 'Jardim de Chuva',
         color: '#33A100',
         description: 'Projetado para absorver e filtrar a água pluvial, auxiliando no equilíbrio hídrico.',
-        mainImage: 'https://picsum.photos/id/145/800/400',
+        mainImage: GeralChuva,
         species: [
-            { name: 'Capim dos Pampas', photo: 'https://picsum.photos/id/25/150/150', description: 'Tolerante à inundação e seca.' },
-            { name: 'Iris Amarela', photo: 'https://picsum.photos/id/26/150/150', description: 'Ajuda a filtrar poluentes da água.' },
-            { name: 'Bambu', photo: 'https://picsum.photos/id/27/150/150', description: 'Sistema radicular forte para estabilizar o solo.' },
-            { name: 'Cavalinha', photo: 'https://picsum.photos/id/28/150/150', description: 'Adaptada a ambientes alagados.' },
-            { name: 'Vedélia', photo: 'https://picsum.photos/id/29/150/150', description: 'Cobre o solo e impede a erosão.' },
+            { name: '', photo: Plantinha1Chuva, description: '' },
+            { name: '', photo: Plantinha2Chuva, description: '' },
+
+
         ]
     },
 };

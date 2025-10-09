@@ -18,7 +18,7 @@
             </p>
           </div>
           <div class="image-professor-placeholder">
-            <img src="https://picsum.photos/562/600?random=1" alt="Equipe de revitalização" class="placeholder-img" />
+            <img src="../Images/reformaEco.jpg" alt="Equipe de revitalização" class="placeholder-img" />
           </div>
         </div>
       </section>
@@ -37,11 +37,11 @@
             </p>
           </div>
           <div class="history-image-placeholder">
-            <img src="https://picsum.photos/597/426?random=2" alt="Nova Entrada do Jardim" class="placeholder-img" />
+            <img src="../Images/EntradaBacana.jpg" alt="Nova Entrada do Jardim" class="placeholder-img" />
           </div>
 
           <div class="history-image-placeholder">
-            <img src="https://picsum.photos/597/426?random=3" alt="Canteiro em Espiral" class="placeholder-img" />
+            <img src="../Images/MoinhoTijolkinhos.jpg" alt="Canteiro em Espiral" class="placeholder-img" />
           </div>
           <div class="history-text-item">
             <p>

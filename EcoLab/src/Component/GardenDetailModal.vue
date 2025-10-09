@@ -78,16 +78,16 @@ const emit = defineEmits(['close']);
     align-items: center;
     z-index: 1000;
     backdrop-filter: blur(5px);
-    overflow-y: hidden; /* **CHAVE 1: Remove scroll da janela do overlay** */
+    overflow-y: hidden;
     padding: 20px; 
 }
 
 /* Container principal do modal */
 .garden-detail-modal {
     background-color: white;
-    width: 95%; /* MAIS LARGO */
-    max-width: 1300px; /* MAIS LARGO */
-    max-height: 90vh; /* **CHAVE 2: Limita a altura para evitar scroll** */
+    width: 95%;
+    max-width: 1300px;
+    max-height: 90vh;
     border-radius: 40px;
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
     position: relative;
@@ -118,7 +118,7 @@ const emit = defineEmits(['close']);
 .modal-header {
     padding: 40px 80px 30px; 
     text-align: center;
-    background-color: #ffffff; /* Fundo branco/claro */
+    background-color: #ffffff;
     border-bottom: 1px solid #e0e0e0;
 }
 
@@ -143,33 +143,52 @@ const emit = defineEmits(['close']);
 
 .modal-body {
     padding: 40px 80px 60px 80px;
-    overflow-y: auto; /* **CHAVE 3: Permite scroll SOMENTE nesta seção** */
-    flex-grow: 1; /* Permite que o body preencha a altura restante */
+    overflow-y: auto;
+    flex-grow: 1;
 }
 
 /* NOVO LAYOUT: LADO A LADO */
 .modal-content-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr; /* 2/3 para imagem, 1/3 para espécies */
+    grid-template-columns: 2fr 1fr;
     gap: 60px;
 }
 
+/* ------------------------------------------- */
+/* ATUALIZAÇÃO CHAVE PARA FORÇAR ASPECT RATIO */
+/* ------------------------------------------- */
 .main-image-container {
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    
+    /* 1. Usar padding-top ou aspect-ratio para forçar o formato horizontal (ex: 16:9) */
+    /* Padding-bottom de 56.25% (9/16) cria uma proporção de 16:9 */
+    padding-bottom: 56.25%; 
+    height: 0;
+    position: relative;
 }
 
 .main-image {
+    position: absolute; /* Para preencher o contêiner com padding-bottom */
+    top: 0;
+    left: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
+    
+    /* 2. Força a imagem a preencher a área, cortando o excesso */
+    object-fit: cover; 
 }
+/* ------------------------------------------- */
+/* FIM DA ATUALIZAÇÃO CHAVE */
+/* ------------------------------------------- */
+
 
 /* Seção de Espécies (1/3 da largura) */
 .species-list-container {
     padding-left: 20px;
-    border-left: 1px solid #cccccc; /* Separador sutil */
+    border-left: 1px solid #cccccc;
 }
 
 .species-list-container h3 {
@@ -210,7 +229,7 @@ const emit = defineEmits(['close']);
     overflow: hidden;
     margin-right: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0; /* Impede o encolhimento do círculo */
+    flex-shrink: 0;
 }
 
 .specie-image {
@@ -253,7 +272,7 @@ const emit = defineEmits(['close']);
         padding-left: 0;
         border-left: none;
         padding-top: 40px;
-        border-top: 1px solid #e0e0e0; /* Novo separador horizontal */
+        border-top: 1px solid #e0e0e0;
     }
 }
 

@@ -13,11 +13,6 @@
         <span>REVITALIZANDO</span>
       </RouterLink>
 
-      <RouterLink to="/equipe" class="menu-item">
-        <i class="fas fa-user-friends"></i>
-        <span>EQUIPE</span>
-      </RouterLink>
-      
     </div>
   </nav>
 </template>

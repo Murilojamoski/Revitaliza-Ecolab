@@ -15,19 +15,10 @@
           <h4 class="section-title">CONTATE-NOS</h4>
           
           <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <span>47 99999-9999</span>
-          </div>
-          
-          <div class="contact-item">
             <i class="fas fa-envelope"></i>
-            <span>PEDRINHOMATADOR@GMAIL.COM</span>
+            <span>alessandra.klug@ifc.edu.br</span>
           </div>
-
-          <div class="contact-item">
-            <i class="fab fa-instagram"></i>
-            <span>@ECOLAB</span>
-          </div>
+        
         </div>
 
         <div class="address-section">
@@ -59,9 +50,7 @@
         </p>
 
         <div class="quick-links">
-          <span @click="goToHomeAndScrollToTop" class="link-item clickable">INICIO</span> 
-          
-          <RouterLink to="/equipe" class="link-item">COLABORADORES</RouterLink>
+          <span @click="goToHomeAndScrollToTop" class="link-item clickable">INICIO</span>  
         </div>
       </div>
       
@@ -70,17 +59,12 @@
 </template>
 
 <script setup>
-import { RouterLink, useRouter } from 'vue-router'; // Importado useRouter
+import { RouterLink, useRouter } from 'vue-router';
 
-// Inicializa o roteador
 const router = useRouter();
 
-// Função para forçar a rolagem para o topo
 const goToHomeAndScrollToTop = () => {
-  // Navega para a rota inicial. O push garante que a rota seja "resetada" se já estivermos nela.
   router.push('/'); 
-  
-  // Rola a janela para o topo.
   window.scrollTo({
     top: 0,
     behavior: 'smooth' 
@@ -89,17 +73,19 @@ const goToHomeAndScrollToTop = () => {
 </script>
 
 <style scoped>
-/* -------------------------------------- */
-/* LAYOUT E CORES BASE */
-/* -------------------------------------- */
+/* ================================== */
+/* RESET E CONFIGURAÇÕES BASE */
+/* ================================== */
 .ecolab-footer {
-  background-color: #99ee66; 
+  background-color: #99ee66;  
   color: black;
-  padding: 60px 40px 30px 40px; 
+  padding: 60px 40px 30px;
   font-family: 'LEMON MILK', sans-serif;
   margin-top: -100px;
   position: relative;
   z-index: 5;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .footer-content {
@@ -107,24 +93,30 @@ const goToHomeAndScrollToTop = () => {
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 60px; 
+  gap: 60px;
+  /* Alinhar verticalmente ao topo é o mais comum para footers */
+  align-items: flex-start;
 }
 
 .column {
-  flex-basis: 50%;
+  /* REMOVEMOS O FLEX: 1 AQUI */
   display: flex;
   flex-direction: column;
+  /* Garante que ambas as colunas ocupem 50% do espaço, forçando o alinhamento */
+  width: 50%; 
+}
+
+/* ================================== */
+/* COLUNA ESQUERDA */
+/* ================================== */
+.left-column {
   align-items: flex-start;
   text-align: left;
 }
 
-
-/* -------------------------------------- */
-/* COLUNA ESQUERDA */
-/* -------------------------------------- */
 .ecolab-branding {
-  margin-bottom: 25px; 
-  line-height: 1.1;
+  margin-bottom: 30px;
+  line-height: 1.2;
 }
 
 .ecolab-title {
@@ -133,7 +125,7 @@ const goToHomeAndScrollToTop = () => {
   letter-spacing: 0.15rem;
   display: flex;
   align-items: center;
-  margin-bottom: 5px;
+  margin: 0 0 10px 0;
 }
 
 .logo-leaf {
@@ -147,64 +139,68 @@ const goToHomeAndScrollToTop = () => {
   font-weight: 500;
   letter-spacing: 0.05rem;
   line-height: 1.4;
-  margin-top: 5px;
+  margin: 0;
+}
+
+.contact-section {
+  width: 100%; /* Garante que a seção use a largura total da coluna */
 }
 
 .section-title {
   font-size: 1rem;
   font-weight: bold;
   letter-spacing: 0.1rem;
-  margin-bottom: 15px; 
-  margin-top: 25px; 
+  margin: 25px 0 15px 0;
+  text-transform: uppercase;
 }
 
 .contact-item {
   display: flex;
-  align-items: center;
-  margin-bottom: 8px; 
+  align-items: flex-start;
+  margin-bottom: 12px;
   font-size: 0.9rem;
   letter-spacing: 0.03rem;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .contact-item i {
   font-size: 1.1rem;
   width: 30px;
-  text-align: center;
+  text-align: left;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .address-section {
-  margin-top: 30px;
+  width: 100%; /* Garante que a seção use a largura total da coluna */
+  margin-top: 20px;
 }
-.location {
-  align-items: flex-start;
-}
+
 .location address {
   font-style: normal;
   line-height: 1.4;
+  margin: 0;
 }
 
-/* -------------------------------------- */
-/* COLUNA DIREITA (Alinhamento à Direita) */
-/* -------------------------------------- */
+/* ================================== */
+/* COLUNA DIREITA */
+/* ================================== */
 .right-column {
-  align-items: flex-end; 
-  text-align: right; 
+  align-items: flex-end;
+  text-align: right;
 }
 
 .ifc-logo-container {
-  height: auto; 
-  margin-bottom: 25px; 
+  margin-bottom: 25px;
   display: flex;
-  justify-content: flex-end; 
-  align-items: center;
-  width: 100%; 
+  justify-content: flex-end;
 }
 
 .ifc-logo-img {
-  max-width: 240px; 
-  height: auto; 
-  display: block; 
+  max-width: 180px;
+  height: auto;
+  display: block;
 }
 
 .project-info {
@@ -212,22 +208,21 @@ const goToHomeAndScrollToTop = () => {
   font-weight: 500;
   letter-spacing: 0.05rem;
   line-height: 1.4;
-  margin-bottom: 20px; 
-  margin-top: 10px;
+  margin: 0 0 20px 0;
 }
 
 .copyright {
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.05rem;
-  margin-bottom: 40px; 
+  margin: 0 0 30px 0;
 }
 
 .quick-links {
   display: flex;
-  justify-content: flex-end; 
+  justify-content: flex-end;
   gap: 40px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   letter-spacing: 0.1rem;
 }
@@ -235,73 +230,174 @@ const goToHomeAndScrollToTop = () => {
 .link-item {
   cursor: pointer;
   transition: opacity 0.2s;
-  text-decoration: none; 
+  text-decoration: none;
   color: inherit;
-}
-/* Adiciona o cursor para o span (link de INICIO) */
-.clickable {
-    cursor: pointer;
+  position: relative;
 }
 
 .link-item:hover {
   opacity: 0.7;
 }
 
-/* -------------------------------------- */
-/* RESPONSIVIDADE (Centralização no Mobile) */
-/* -------------------------------------- */
+.link-item::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+
+.link-item:hover::after {
+  width: 100%;
+}
+
+/* ================================== */
+/* RESPONSIVIDADE */
+/* ================================== */
+@media (max-width: 1100px) {
+  .footer-content {
+    gap: 40px;
+  }
+  
+  .ecolab-title {
+    font-size: 1.8rem;
+  }
+  
+  .quick-links {
+    gap: 30px;
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 992px) {
   .footer-content {
     flex-direction: column;
     gap: 40px;
+    text-align: center;
   }
+  
+  /* Retorna a largura para 100% no modo de coluna */
   .column {
-    flex-basis: 100%;
+    width: 100%; 
     align-items: center;
     text-align: center;
   }
-  .ecolab-footer {
-    padding: 60px 40px 30px 40px;
-  }
+  
+  /* Garante o alinhamento central em telas menores */
+  .left-column,
   .right-column {
-    order: -1; 
-  }
-
-  .left-column {
     align-items: center;
     text-align: center;
   }
+  
   .ecolab-title {
-      justify-content: center;
+    justify-content: center;
   }
+  
   .contact-item {
-      justify-content: center;
+    /* Ajustado para centralizar o texto/ícone dentro da linha */
+    justify-content: center;
+    text-align: center;
+    max-width: 400px; /* Limita a largura para melhor leitura */
+    margin-left: auto;
+    margin-right: auto;
   }
-
+  
+  /* Retira o espaço fixo para centralizar o ícone */
+  .contact-item i {
+    width: auto;
+    margin-right: 10px;
+    text-align: center;
+  }
+  
   .ifc-logo-container {
-      justify-content: center;
+    justify-content: center;
   }
+  
   .quick-links {
-      justify-content: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .ecolab-footer {
+    padding: 50px 30px 25px;
+    margin-top: -80px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .ecolab-footer {
-    padding: 40px 20px 20px 20px;
+    padding: 40px 20px 20px;
+    margin-top: -60px;
   }
+  
   .ecolab-title {
     font-size: 1.6rem;
   }
-  .slogan, .project-info, .contact-item {
-    font-size: 0.8rem;
+  
+  .logo-leaf {
+    font-size: 1.3rem;
   }
+  
+  .slogan,
+  .project-info,
+  .contact-item {
+    font-size: 0.85rem;
+  }
+  
   .quick-links {
-    font-size: 1rem;
-    gap: 20px;
+    font-size: 0.9rem;
+    gap: 25px;
+    flex-direction: column;
+    align-items: center;
   }
+  
   .ifc-logo-img {
     max-width: 200px;
+  }
+  
+  .section-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecolab-footer {
+    padding: 30px 15px 15px;
+  }
+  
+  .ecolab-title {
+    font-size: 1.4rem;
+  }
+  
+  .slogan,
+  .project-info,
+  .contact-item,
+  .copyright {
+    font-size: 0.8rem;
+  }
+  
+  .ifc-logo-img {
+    max-width: 180px;
+  }
+  
+  .quick-links {
+    gap: 20px;
+  }
+  
+  /* Mudança para empilhar ícone e texto de contato em telas muito pequenas */
+  .contact-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .contact-item i {
+    margin-bottom: 5px;
+    margin-right: 0; /* Remove margem lateral */
   }
 }
 </style>

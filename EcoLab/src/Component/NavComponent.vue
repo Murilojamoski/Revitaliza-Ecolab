@@ -5,6 +5,13 @@
         <i class="fas fa-leaf"></i>
       </RouterLink>
     </div>
+<div class="ajuste">
+    <div class="menu">
+      <RouterLink to="/team" class="menu-item">
+        <i class="fas fa-seedling"></i>
+        <span>NOSSO TIME</span>
+      </RouterLink>
+    </div>
 
     <div class="menu">
       
@@ -13,6 +20,7 @@
         <span>REVITALIZANDO</span>
       </RouterLink>
 
+    </div>
     </div>
   </nav>
 </template>
@@ -65,6 +73,8 @@ onUnmounted(() => {
   
   /* Transição suave */
   transition: all 0.3s ease-in-out;
+} .ajuste{
+display: flex;
 }
 
 /* ------------------------------------------------ */
@@ -106,6 +116,7 @@ onUnmounted(() => {
   font-weight: 600;
   color: black;
   transition: color 0.3s ease;
+  margin: 0px 5px 0px 5px;
 }
 
 .menu-item {

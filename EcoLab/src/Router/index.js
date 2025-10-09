@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import InitPage from '../Views/InitPage.vue' 
 import RevitalizandoPage from '../Views/RevitalizandoPage.vue'
+import TeamPage from '@/Views/TeamPage.vue'
 
 const routes = [
   {
@@ -12,7 +13,11 @@ const routes = [
     path: '/revitalizando',
     name: 'RevitalizandoPage',
     component: RevitalizandoPage
-
+  },
+  {
+    path: '/team',
+    name:  'TeamPage',
+    component: TeamPage
   }
 ]
 
